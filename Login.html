@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth - Universitas Bojong Prime</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #60a5fa;
+            --light: #f1f5f9;
+            --gray: #64748b;
+            --success: #22c55e;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+        
+        .auth-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            height: 580px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        /* Kolom Kiri: Form */
+        .form-column {
+            flex: 1;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+            position: relative;
+            overflow-y: auto;
+            max-height: 100%;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .auth-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: var(--primary);
+        }
+        
+        .auth-subtitle {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(30, 64, 175, 0.15);
+            outline: none;
+        }
+        
+        .input-icon {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            color: var(--gray);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        
+        /* Flex row for checkbox + button */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1.2rem 0 1.4rem;
+            gap: 10px;
+        }
+        
+        .form-check-inline {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .form-check-input {
+            margin-top: 0;
+            width: 16px;
+            height: 16px;
+        }
+        
+        .form-check-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .form-check-label a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        .btn-auth {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .btn-auth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.4);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.2rem 0;
+        }
+        
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        
+        .divider-text {
+            padding: 0 12px;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #e2e8f0;
+            background: white;
+            color: var(--gray);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .auth-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .auth-toggle {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .auth-toggle:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+        
+        /* Kolom Kanan: Ilustrasi */
+        .illustration-column {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .illustration-content {
+            text-align: center;
+            color: white;
+            max-width: 80%;
+            z-index: 1;
+        }
+        
+        .illustration-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .illustration-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        
+       
+        .Logo {
+            width: 100% ;
+            height: auto;
+            border-radius: 20%;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+        }
+        
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            right: -100px;
+        }
+        
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            left: -50px;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, #dc2626, #f87171);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .auth-wrapper {
+                flex-direction: column;
+                height: auto;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+            
+            .form-column, .illustration-column {
+                width: 100%;
+                height: auto;
+                padding: 1.8rem;
+            }
+            
+            .illustration-content {
+                max-width: 100%;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            
+            .btn-auth {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .auth-footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .auth-container {
+                padding: 1rem;
+            }
+            
+            .form-column {
+                padding: 1.5rem;
+            }
+            
+            .auth-title {
+                font-size: 1.4rem;
+            }
+            
+            .illustration-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="notificationContainer"></div>
+
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <!-- Kolom Kiri: Form -->
+            <div class="form-column">
+                <div class="logo-section">
+                    <div class="logo-icon">UBP</div>
+                    <div class="logo-text">Universitas Bojong Prime</div>
+                </div>
+                
+                <div class="auth-header">
+                    <h2 class="auth-title" id="authTitle">Login Akun</h2>
+                    <p class="auth-subtitle" id="authSubtitle">Masuk untuk mengakses dashboard universitas</p>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-user"></i> Email atau NIM</label>
+                        <input type="text" class="form-control" id="loginUsername" placeholder="Masukkan email atau NIM" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-lock"></i> Kata Sandi</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Kata sandi Anda" required>
+                        <span class="input-icon" onclick="togglePassword('loginPassword')">
+                            <i class="fas fa-eye" id="loginEye"></i>
+                        </span>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <div class="form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Ingat saya</label>
+                        </div>
+                        <button type="submit" class="btn btn-auth">
+                            <i class="fas fa-sign-in-alt me-1"></i> Masuk
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-user"></i> Nama Lengkap</label>
+                        <input type="text" class="form-control" id="registerName" placeholder="Nama lengkap Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-id-card"></i> NIM</label>
+                        <input type="text" class="form-control" id="registerNIM" placeholder="NIM Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" class="form-control" id="registerEmail" placeholder="Email aktif" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-lock"></i> Kata Sandi</label>
+                        <input type="password" class="form-control" id="registerPassword" placeholder="Minimal 8 karakter" required>
+                        <span class="input-icon" onclick="togglePassword('registerPassword')">
+                            <i class="fas fa-eye" id="registerEye"></i>
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-lock"></i> Konfirmasi</label>
+                        <input type="password" class="form-control" id="registerConfirmPassword" placeholder="Ulangi kata sandi" required>
+                        <span class="input-icon" onclick="togglePassword('registerConfirmPassword')">
+                            <i class="fas fa-eye" id="registerConfirmEye"></i>
+                        </span>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <div class="form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                Setuju <a href="#" class="text-primary">syarat & ketentuan</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-auth">
+                            <i class="fas fa-user-plus me-1"></i> Daftar
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-text">ATAU</div>
+                    <div class="divider-line"></div>
+                </div>
+                
+                <div class="social-login">
+                    <a href="#" class="social-btn" title="Google"><i class="fab fa-google"></i></a>
+                    <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                
+                <!-- ✅ TOMBOL DAFTAR SEKARANG SELALU TERLIHAT -->
+                <div class="auth-footer">
+                    <p class="mb-0">
+                        <span id="authToggleText">Belum punya akun?</span>
+                        <a href="#" class="auth-toggle ms-1" id="authToggle">Daftar Sekarang</a>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Kolom Kanan: Ilustrasi -->
+            <div class="illustration-column">
+                <div class="circle circle-1"></div>
+                <div class="circle circle-2"></div>
+                <div class="illustration-content">
+                    <h3 class="illustration-title" id="illustrationTitle">Hello, Welcome!</h3>
+                    <p class="illustration-subtitle" id="illustrationSubtitle">Sudah punya akun? Silakan masuk.</p>
+                    <img src="gambar/Biru dan Putih Modern Minimalis Universitas Logo.png" class="Logo" alt="Logo UBP">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleAuthForm() {
+            const login = document.getElementById('loginForm');
+            const register = document.getElementById('registerForm');
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const illustrationTitle = document.getElementById('illustrationTitle');
+            const illustrationSubtitle = document.getElementById('illustrationSubtitle');
+            const toggleText = document.getElementById('authToggleText');
+            const toggleBtn = document.getElementById('authToggle');
+            
+            if (login.style.display === 'none') {
+                login.style.display = 'block';
+                register.style.display = 'none';
+                title.textContent = 'Login Akun';
+                subtitle.textContent = 'Masuk untuk mengakses dashboard universitas';
+                illustrationTitle.textContent = 'Hello, Welcome!';
+                illustrationSubtitle.textContent = 'Sudah punya akun? Silakan masuk.';
+                toggleText.textContent = 'Belum punya akun?';
+                toggleBtn.textContent = 'Daftar Sekarang';
+            } else {
+                login.style.display = 'none';
+                register.style.display = 'block';
+                title.textContent = 'Daftar Akun';
+                subtitle.textContent = 'Buat akun baru untuk mengakses layanan universitas';
+                illustrationTitle.textContent = 'Welcome Back!';
+                illustrationSubtitle.textContent = 'Sudah punya akun? Silakan login.';
+                toggleText.textContent = 'Sudah punya akun?';
+                toggleBtn.textContent = 'Login Sekarang';
+            }
+        }
+
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            const icon = document.getElementById(id === 'loginPassword' ? 'loginEye' : 
+                         id === 'registerPassword' ? 'registerEye' : 'registerConfirmEye');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        function notify(msg, type) {
+            const notif = document.createElement('div');
+            notif.className = `notification ${type}`;
+            notif.textContent = msg;
+            document.getElementById('notificationContainer').appendChild(notif);
+            setTimeout(() => notif.classList.add('show'), 100);
+            setTimeout(() => {
+                notif.classList.remove('show');
+                setTimeout(() => notif.remove(), 300);
+            }, 2800);
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const u = document.getElementById('loginUsername').value;
+            const p = document.getElementById('loginPassword').value;
+            if (u && p) {
+                notify('Login berhasil! Mengarahkan...', 'success');
+                setTimeout(() => window.location.href = 'Unindra.html', 1400);
+            } else notify('Harap isi semua field!', 'error');
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const pass = document.getElementById('registerPassword').value;
+            const cpass = document.getElementById('registerConfirmPassword').value;
+            if (pass !== cpass) return notify('Kata sandi tidak cocok!', 'error');
+            
+            const fields = ['registerName','registerNIM','registerEmail','registerPassword'];
+            if (fields.every(id => document.getElementById(id).value)) {
+                notify('Pendaftaran berhasil! Silakan login.', 'success');
+                setTimeout(toggleAuthForm, 2000);
+            } else notify('Harap isi semua field!', 'error');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('authToggle').onclick = e => {
+                e.preventDefault();
+                toggleAuthForm();
+            };
+        });
+    </script>
+</body>
+</html>

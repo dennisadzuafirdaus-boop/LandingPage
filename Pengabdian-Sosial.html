@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengabdian & Sosial - Universitas Bojong Prime</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #1e40af;        
+            --primary-dark: #1e3a8a;   
+            --secondary: #3b82f6;      
+            --accent: #60a5fa;         
+            --light: #f1f5f9;         
+            --gray: #64748b;           
+            --success: #22c55e;        
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            color: var(--secondary);
+            overflow-x: hidden;
+        }
+        /* Hero Section */
+        .hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.9)), url('https://placehold.co/1920x1080/1e40af/ffffff?text=UBP') no-repeat center center/cover;
+            position: relative;
+        }
+        .hero-content {
+            max-width: 650px;
+            animation: fadeInUp 1s ease;
+        }
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+        .breadcrumb {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 2rem;
+            color: var(--gray);
+        }
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .breadcrumb span {
+            color: var(--gray);
+        }
+        /* Program Overview */
+        .program-overview {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+        .overview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .program-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+        .program-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        .meta-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .program-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            text-align: justify;
+        }
+        /* Curriculum Section */
+        .curriculum-section {
+            margin-bottom: 3rem;
+        }
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        .semester-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--gray);
+        }
+        .tab-button.active, .tab-button:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .semester-content {
+            display: none;
+        }
+        .semester-content.active {
+            display: block;
+             animation: fadeIn 0.5sease;
+        }
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .course-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .course-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .course-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+        .course-credits {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .course-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        /* Facilities Section */
+        .facilities-section {
+            margin-bottom: 3rem;
+        }
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .facility-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .facility-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+        .facility-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        .facility-description {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        /* Career Prospects */
+        .career-section {
+            background: linear-gradient(135deg, #fff5f5, #fff8e1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .career-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .career-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--success), #219653);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+        .career-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        .career-salary {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            margin-bottom: 3rem;
+        }
+        .cta-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .primary-cta {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .primary-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+        }
+        .secondary-cta {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .secondary-cta:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+        .footer-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid white;
+            color: white;
+            font-size: 0.9rem;
+        }
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero {
+                height: 50vh;
+            }
+            .program-title {
+                font-size: 1.8rem;
+            }
+            .overview-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .program-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Pengabdian & Sosial</h1>
+            <p>Kegiatan pengabdian dan sosial di Universitas Bojong Prime menjadi wadah bagi mahasiswa untuk menumbuhkan rasa empati, solidaritas, dan tanggung jawab terhadap masyarakat. Melalui program seperti bakti sosial, kegiatan lingkungan, dan komunitas yang lebih baik. Inisiatif ini tidak hanya memperkuat nilai kemanusiaan, tetapi juga mengembangkan karakter kepemimpinan dan semangat gotong royong di kalangan mahasiswa.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="breadcrumb">
+            <a href="Unindra.html">Beranda</a>
+            <span>/</span>
+            <span>Pengabdian & Sosial</span>
+        </div>
+
+        <!-- Program Overview -->
+        <section class="program-overview">
+            <div class="overview-header">
+                <h2 class="program-title">Kegiatan Pengabdian & Sosial</h2>
+                <div class="program-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Perguruan Tinggi</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Setiap Semester</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-users"></i>
+                        <span>Semua Mahasiswa</span>
+                    </div>
+                </div>
+            </div>
+            <p class="program-description">
+               Kegiatan Pengabdian & Sosial di Universitas Bojong Prime dirancang untuk menumbuhkan rasa kepedulian, empati, serta tanggung jawab sosial mahasiswa terhadap masyarakat. Melalui program yang berfokus pada pelayanan, pemberdayaan, dan pembangunan komunitas, mahasiswa diajak untuk berkontribusi nyata dalam menciptakan perubahan positif dilingkungan sekitar.
+            </p>
+            <p class="program-description">
+                Program pengabdian dan sosial ini mencakup kegiatan seperti bakti sosial, kampanye lingkungan, program volunteer, edukasi masyarakat, serta kolaborasi dengan lembaga sosial dan pemerintahan. Setiap kegiatan dirancang agar seluruh mahasiswa dari berbagai program studi dapat berpartisipasi aktif dan menerapkan ilmu yang diperoleh dibangku perkulihan secara langsung di lapangan.         
+            </p>
+            <p class="program-description">
+                Universitas Bojong Prime berkomitmen untuk menanamkan niai kemanusiaan dan semangat gotong royong melalui kegiatan pengabdian yang berkelanjutan, sehingga mahasiswa tidak hanya unggul secara akademik, tetapi juga memiliki kepekaan sosial, jiwa kepemimpinan, dan kemampuan beradaptasi dalam kehidupan bermasyarakat yang dinamis.
+            </p>
+        </section>
+
+        <!-- Curriculum Section -->
+        <section class="curriculum-section">
+            <h3 class="section-title">Jenis Kegiatan Pengabdian & Sosial</h3>
+            <div class="semester-tabs">
+                <button class="tab-button active" data-semester="1">Bakti Sosial</button>
+                <button class="tab-button" data-semester="2">Donor Darah</button>
+                <button class="tab-button" data-semester="3">Kuliah Kerja Nyata (KKN)</button>
+                <button class="tab-button" data-semester="4">Pelatihan Masyarakat</button>
+                <button class="tab-button" data-semester="5">Program Lingkungan & Sosial Terpadu</button>
+            </div>
+            
+            <div class="semester-content active" id="semester-1">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Pembagian sembako kepada warga kurang mampu.</h4>
+                            <span class="course-credits">25 Maret</span>
+                        </div>
+                        <p class="course-description">Mahasiswa dan dosen membagikan paket sembako berisi beras, minyak gireng, gula, dan kebutuhan pokok lain kepada masyarakat berpengasilan rendah.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Pemberian bantuan ke panti asuhan dan panti jompo</h4>
+                            <span class="course-credits">23 April</span>
+                        </div>
+                        <p class="course-description">Kegiatan ini melibatkan kunjungan ke panti untuk memberikan bantuan berupa kebutuhan sehari-hari, alat kebersihan, makanan, serta mengadakan kegiatan hiburan dan interaksi bersama penghuni panti.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Gotong royong membersihkan lingkungan</h4>
+                            <span class="course-credits">15 Mei </span>
+                        </div>
+                        <p class="course-description">Mahasiswa, dosen dan warga sekitar bekerja sama membersihkan area publik seperti masjid, sekolah atau taman desa.</p>
+                    </div>
+                     <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Program berbagi dibulan Ramadhan</h4>
+                            <span class="course-credits"> 10 Juni </span>
+                        </div>
+                        <p class="course-description">Dilaksanakan dalam bentuk buka puasa bersama, santunan anak yatim, dan pembagian takjil kepada pengguna jalan.</p>
+                </div>
+            </div>
+            </div>
+            <!-- Semester 2 Content -->
+            <div class="semester-content " id="semester-2">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Pemeriksaan kesahatan ringan sebelum donor</h4>
+                            <span class="course-credits">15 Juni</span>
+                        </div>
+                        <p class="course-description">-Tekanan Darah</p>
+                        <p class="course-description">-Hemoglobin</p>
+                        <p class="course-description">-Kodisi tubuh</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Membantu memenuhi stok darah nasional</h4>
+                            <span class="course-credits">16 Juli</span>
+                        </div>
+                        <p class="course-description">menumbuhkan rasa peduli terhadap sesama yang membutuhkan darah.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Mendidik mahasiswa tentang pentingnya kesehatan dan solidaritas sosial.</h4>
+                            <span class="course-credits">17 Juli </span>
+                        </div>
+                        <p class="course-description">setiap tanggal 17 akan diadakan edukasi pentingnya kesehatan.</p>
+                    </div>
+                     <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Menumbuhkan jiwa kemanusiaan dan tanggung jawab sosial sesuai dengan nilai-nilai Tri Dharma Perguruan Tinggi</h4>
+                            <span class="course-credits"> 10 Juni </span>
+                        </div>
+                        <p class="course-description">Mahasiswa akan mengenali dan mengamalkan nilai-nilai Tri Dharma Perguruan Tinggi.</p>
+                </div>
+            </div>
+            </div>
+            
+            <div class="semester-content" id="semester-3">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Pemberdayaan Potensi Desa</h4>
+                            <span class="course-credits">10 Agustus</span>
+                        </div>
+                        <p class="course-description">Mahasiswa membantu masyarakat mengembangkan potensi lokal seperti pertanian, pariwisata, dan produk UMKM agar lebih bernilai ekonomi.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Pelatihan keterampilan dan kewirausahaan</h4>
+                            <span class="course-credits">15 Agustus</span>
+                        </div>
+                        <p class="course-description">Pelatihan membuat kerajinan tangan, manajemen usaha kecil, atau acara memasarkan produk secara digital.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Edukasi Kesehatan dan Lingkungan</h4>
+                            <span class="course-credits">17 Agustus</span>
+                        </div>
+                        <p class="course-description">Mahasiswa memeberikan penyuluhan tentang pola hidup sehat, pengelolaan sampah, sanitasi, dan pentingnya menjaga kebersihan lingkungan.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Digitalisasi UMKM</h4>
+                            <span class="course-credits">19 Agustus</span>
+                        </div>
+                        <p class="course-description">Membantu pelaku usaha lokal untuk membantu akun media sosial, toko online, atau katalog produk digital agar lebih dikenal luas.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="semester-content" id="semester-4">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Pelatihan Komputer dasar & Internet Sehat</h4>
+                            <span class="course-credits">10 September</span>
+                        </div>
+                        <p class="course-description">Memberikan pemahaman dasar penggunaan komputer, Microsoft Office, serta adukasi tentang Penggunaan internet yang positif dan aman.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Workshop kewirausahaan dan manajemen keuangan</h4>
+                            <span class="course-credits">15 September</span>
+                        </div>
+                        <p class="course-description">Mengajarkan masyarakat cara memulai usaha kecil, mengatur keuangan, serta mengelola bisnis secara sederhana agar lebih berkembang.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Pelatihan parenting & Pendidikan anak usia dini</h4>
+                            <span class="course-credits">16 September</span>
+                        </div>
+                        <p class="course-description">Mengedukasi para orang tua mengenai cara mendidik anak, mengatur waktu belajar, dan membangun komunikasi yang baik dalam keluarga.</p>
+                    </div>
+                </div>
+            </div>
+
+             <div class="semester-content" id="semester-5">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Lomba Kampanye Go Green & penanaman pohon</h4>
+                            <span class="course-credits">10 November</span>
+                        </div>
+                        <p class="course-description">Kegiatan gotong royong membersihkan sungai, tanam, atau area publik guna menciptakan lingkungan yang sehat dan nyaman.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Gerakan peduli bencana</h4>
+                            <span class="course-credits">15 November</span>
+                        </div>
+                        <p class="course-description">Pengumpulan dana penyaluran bantuan bagi korban bencana alam seperti banjir, gempa, atau kebakaran.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Kampus Mengabdi</h4>
+                            <span class="course-credits">16 November</span>
+                        </div>
+                        <p class="course-description">Kolaborasi antaran dosen dan mahasiswa dalam mengembangkan solusi inovatif bagi masayarakat, seperti sistem informasi desa, alat pertanian modern, atau aplikasi pelayanan publik sederhana.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities Section -->
+        <section class="facilities-section" id="facilities">
+            <h3 class="section-title">Fasilitas Pendukung</h3>
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <h4 class="facility-title">Auditorium Modern</h4>
+                    <p class="facility-description">Kapasitas 500 orang dengan sistem audio-visual canggih untuk seminar dan kuliah umum.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h4 class="facility-title">Ruang serbaguna</h4>
+                    <p class="facility-description">Tempat untuk rapat organisasu, latihan ukm, atau kegiatan diskusi</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4 class="facility-title">Lapangan Olahraga</h4>
+                    <p class="facility-description">Menjadi pusat kegiatan olahraga seperti futsal,basket,voli,badminton, atau senam.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h4 class="facility-title">Ruang Kelas Multimedia</h4>
+                    <p class="facility-description">Dilengkapi smart board, proyektor interaktif, dan sistem kolaborasi digital.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Prospects -->
+        <section class="career-section" id="career">
+            <h3 class="section-title">Manfaat bagi Mahasiswa</h3>
+            <p style="text-align: center; color: var(--secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+                Partisipasi dalam kegiatan akademik memberikan nilai tambah signifikan bagi pengembangan karir dan kompetensi mahasiswa.
+            </p>
+            <div class="career-grid">
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h4 class="career-title">Pengembangan Diri</h4>
+                    <p class="career-salary">Meningkatkan Kepercayaan diri dan kemampuan komunikasi.</p>
+                </div>
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h4 class="career-title">Kepemimpinan & Kerja Tim</h4>
+                    <p class="career-salary">Melatih kemampuan memimpin dan berkolaborasi dalam organisasi</p>
+                </div>
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4 class="career-title">Kreativitas & Inovasi</h4>
+                    <p class="career-salary">Mengasah ide-ide kreatif melalui kegiatan seni dan kompetisi.</p>
+                </div>
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h4 class="career-title">Empati Sosial</h4>
+                    <p class="career-salary">Menumbuhkan kepedulian terhadap masyarakat melalui kegiatan sosial dan lingkungan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Siap Mengembangkan Potensi Akademik Anda?</h2>
+            <p>Bergabunglah dalam kegiatan akademik Universitas Bojong Prime dan raih pengalaman belajar yang tak ternilai.</p>
+            <div class="cta-buttons">
+                <a href="UBP.html" class="secondary-cta">Kembali ke Beranda</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Universitas Bojong Prime</h3>
+                <p style="color: #ffffff; line-height: 1.6; margin-bottom: 1rem;">
+                    Membangun generasi unggul melalui pendidikan berkualitas dan inovasi berkelanjutan.
+                </p>
+                <div class="social-links">
+                    <a href="https://facebook.com/Unindra">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com/unindraofficial">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://youtube.com/@OfficialUNINDRA">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://linkedin.com/Universitas Indraprasta PGRI (UNINDRA)">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Program Studi</h3>
+                <ul class="footer-links">
+                    <li><a href="detail-teknik-informatika.html">Teknik Informatika</a></li>
+                    <li><a href="#">Sistem Informasi</a></li>
+                    <li><a href="#">Manajemen</a></li>
+                    <li><a href="#">Akuntansi</a></li>
+                    <li><a href="#">Teknik Kimia</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kontak</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--accent);"></i>Jl. Raya Pendidikan No. 123, Jakarta</li>
+                    <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--accent);"></i>(021) 1234-5678</li>
+                    <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--accent);"></i>info@UBP.ac.id</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Universitas Bojong Prime. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality for semesters
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons and content
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.semester-content').forEach(content => content.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                // Show corresponding content
+                const semester = this.getAttribute('data-semester');
+                document.getElementById(`semester-${semester}`).classList.add('active');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

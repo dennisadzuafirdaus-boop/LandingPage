@@ -1,0 +1,520 @@
+
+<!--
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Hadir Wisuda - Universitas Bojong Prime</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gradient-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-outline-primary {
+           box-shadow: 0 4px 15px  #1e40af;
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 12px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background: #01187d;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .badge {
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-weight: 500;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(102, 126, 234, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            font-size: 1.2rem;
+        }
+        
+        .search-box input {
+            padding-left: 45px;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .btn-action {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 2px;
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 6s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, #dc3545, #fd7e14);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #667eea;
+        }
+        
+        .form-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .home-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+     Background Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Home Button -->
+    <button class="btn btn-outline-primary home-button" onclick="goToHome()">
+        <i class="fas fa-home me-2"></i>Beranda
+    </button>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <div class="container py-5">
+        <!-- Header with Floating Animation -->
+        <div class="gradient-header text-center mb-5 floating">
+            <div class="container">
+                <h1 class="display-3 fw-bold mb-3">
+                    <i class="fas fa-graduation-cap me-3"></i>Daftar Hadir Wisuda
+                </h1>
+                <p class="lead text-white-50 mb-0">Universitas Bojong Prime</p>
+                <div class="mt-4">
+                    <small class="text-white-50">Periode Desember 2025</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card p-4">
+                    <div class="text-center mb-4">
+                        <div class="card-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3 class="mb-3">Formulir Pendaftaran Kehadiran</h3>
+                        <p class="text-muted">Silakan isi formulir di bawah ini untuk mendaftar kehadiran Anda pada acara wisuda.</p>
+                    </div>
+                    
+                    <form id="attendanceForm">
+                        <div class="form-group">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="Masukkan nama lengkap Anda" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">NIM / Nomor Identitas</label>
+                            <input type="text" class="form-control" id="nim" placeholder="Masukkan NIM atau nomor identitas Anda" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Masukkan email Anda" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">No HP</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="Masukkan nomor HP Anda" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Status Kehadiran</label>
+                            <select class="form-select" id="status" required>
+                                <option value="">Pilih Status</option>
+                                <option value="wisudawan">Wisudawan</option>
+                                <option value="dosen">Dosen</option>
+                                <option value="tamu">Tamu</option>
+                                <option value="keluarga">Keluarga</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Jumlah Tamu Pendamping</label>
+                            <select class="form-select" id="guestCount" required>
+                                <option value="0">0 (Tanpa tamu pendamping)</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Catatan Tambahan</label>
+                            <textarea class="form-control" id="notes" rows="3" placeholder="Catatan khusus (opsional)"></textarea>
+                        </div>
+                        
+                        <div class="form-group form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                Saya menyetujui syarat dan ketentuan yang berlaku untuk acara wisuda.
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-submit w-100 mt-3">
+                            <i class="fas fa-check me-2"></i>Daftar Kehadiran
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create background particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Form submission
+            document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitAttendance();
+            });
+        });
+
+        function createNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.getElementById('notificationContainer').appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        function submitAttendance() {
+            const fullName = document.getElementById('fullName').value;
+            const nim = document.getElementById('nim').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const status = document.getElementById('status').value;
+            const guestCount = document.getElementById('guestCount').value;
+            const notes = document.getElementById('notes').value;
+
+            // Simulate successful submission
+            createNotification('Terima kasih! Pendaftaran kehadiran Anda telah berhasil.', 'success');
+            
+            // Reset form
+            document.getElementById('attendanceForm').reset();
+            
+            // Add a small delay before redirecting to simulate processing
+            setTimeout(() => {
+                // In a real application, you would send this data to a server
+                // For now, we'll just show a confirmation message
+                
+                // You can replace this with actual redirection if needed
+                // window.location.href = "confirmation.html";
+                
+                // Show additional information
+                showConfirmation(fullName, status);
+            }, 1500);
+        }
+
+        function showConfirmation(name, status) {
+            const container = document.querySelector('.container');
+            container.innerHTML = `
+                <div class="text-center my-5">
+                    <div class="card-icon mb-4">
+                        <i class="fas fa-check-circle text-success"></i>
+                    </div>
+                    <h2 class="mb-3">Pendaftaran Berhasil!</h2>
+                    <p class="lead mb-4">Halo ${name}, terima kasih telah mendaftar kehadiran Anda sebagai ${status}.</p>
+                    
+                    <div class="glass-card p-4 mx-auto" style="max-width: 600px;">
+                        <h4 class="mb-3">Detail Pendaftaran</h4>
+                        <div class="row">
+                            <div class="col-6 text-start">
+                                <strong>Nama:</strong>
+                            </div>
+                            <div class="col-6 text-end">
+                                ${name}
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6 text-start">
+                                <strong>Status:</strong>
+                            </div>
+                            <div class="col-6 text-end">
+                                ${status}
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6 text-start">
+                                <strong>Tanggal:</strong>
+                            </div>
+                            <div class="col-6 text-end">
+                                15 Desember 2024
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6 text-start">
+                                <strong>Lokasi:</strong>
+                            </div>
+                            <div class="col-6 text-end">
+                                Gedung Serbaguna UBP
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <p>Silakan simpan bukti pendaftaran ini dan tunjukkan saat hari H.</p>
+                        <button class="btn btn-outline-primary me-2" onclick="printConfirmation()">
+                            <i class="fas fa-print me-2"></i>Cetak Bukti
+                        </button>
+                        <button class="btn btn-primary" onclick="goToHome()">
+                            <i class="fas fa-home me-2"></i>Beranda
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function goToHome() {
+            // Redirect to Unindra.html
+            window.location.href = "Unindra.html";
+        }
+
+        function printConfirmation() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universitas Bojong Prime</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+  --primary: #1e40af;        
+  --primary-dark: #1e3a8a;   
+  --secondary: #3b82f6;      
+  --accent: #60a5fa;         
+  --light: #f1f5f9;         
+  --gray: #64748b;           
+  --success: #22c55e;        
+}
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            color: var(--secondary);
+            overflow-x: hidden;
+        }
+
+    
+
+        /* Hero Section */
+        .hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.9)), url('https://placehold.co/1920x1080/1e40af/ffffff?text=UBP') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 2rem;
+            color: var(--gray);
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: var(--gray);
+        }
+
+        /* Program Overview */
+        .program-overview {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .overview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .program-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .program-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .meta-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .program-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            text-align: justify;
+        }
+
+        /* Curriculum Section */
+        .curriculum-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .semester-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--gray);
+        }
+
+        .tab-button.active, .tab-button:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .semester-content {
+            display: none;
+        }
+
+        .semester-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .course-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+
+        .course-credits {
+            background: linear-gradient(135deg, var(--info), #2980b9);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .course-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Facilities Section */
+        .facilities-section {
+            margin-bottom: 3rem;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .facility-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .facility-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .facility-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .facility-description {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Career Prospects */
+        .career-section {
+            background: linear-gradient(135deg, #fff5f5, #fff8e1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .career-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .career-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--success), #219653);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .career-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .career-salary {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .cta-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .primary-cta {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .primary-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .secondary-cta {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .secondary-cta:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid white;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero {
+                height: 50vh;
+            }
+            
+            .program-title {
+                font-size: 1.8rem;
+            }
+            
+            .overview-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .program-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Teknik Kimia</h1>
+            <p>Menguasai teknologi proses kimia modern dengan kurikulum berbasis industri dan pelatihan bersertifikasi profesi untuk menjadi insinyur kimia yang inovatif, berwawasan lingkungan, dan siap bersaing di tingkat global.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="breadcrumb">
+            <a href="UBP.html">Beranda</a>
+            <span>/</span>
+            <span>Teknik Kimia</span>
+        </div>
+
+        <!-- Program Overview -->
+        <section class="program-overview">
+            <div class="overview-header">
+                <h2 class="program-title">Teknik Kimia</h2>
+                <div class="program-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Sarjana (S1)</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span>8 Semester</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-users"></i>
+                        <span>144 SKS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="program-description">
+                Program Studi Teknik Kimia Universitas Indraprasta PGRI dirancang untuk menghasilkan lulusan yang mampu merancang, mengembangkan, dan mengoptimalkan proses industri kimia secara efisien dan berkelanjutan. Kurikulum kami menggabungkan teori ilmiah, keterampilan laboratorium, serta praktik industri nyata, sehingga lulusan siap menghadapi tantangan dalam dunia industri modern yang terus berkembang.
+            </p>
+            
+            <p class="program-description">
+               Dengan fokus pada rekayasa proses, pengendalian sistem, teknologi energi dan lingkungan, serta pengolahan bahan kimia dan bioproduk, mahasiswa akan mendapatkan pengalaman belajar yang komprehensif melalui praktikum laboratorium, proyek perancangan pabrik, magang industri, dan penelitian terapan.
+            </p>
+
+            <p class="program-description">
+                Lulusan kami telah berkarier di berbagai sektor industri seperti petrokimia, farmasi, pangan, energi, material, dan lingkungan, serta berkontribusi di perusahaan besar nasional dan multinasional seperti Pertamina, Unilever, Kimia Farma, dan Indofood, maupun mengembangkan usaha mandiri di bidang teknologi proses dan produk kimia.
+            </p>
+        </section>
+
+        <!-- Curriculum Section -->
+        <section class="curriculum-section">
+            <h3 class="section-title">Kurikulum Akademik</h3>
+            <div class="semester-tabs">
+                <button class="tab-button active" data-semester="1">Semester 1</button>
+                <button class="tab-button" data-semester="2">Semester 2</button>
+                <button class="tab-button" data-semester="3">Semester 3</button>
+                <button class="tab-button" data-semester="4">Semester 4</button>
+                <button class="tab-button" data-semester="5">Semester 5</button>
+                <button class="tab-button" data-semester="6">Semester 6</button>
+                <button class="tab-button" data-semester="7">Semester 7</button>
+                <button class="tab-button" data-semester="8">Semester 8</button>
+            </div>
+            
+            <div class="semester-content active" id="semester-1">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Matematika Teknik 1</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Limit,turunan,integral,aplikasi pada teknik (persamaan diferensial dasar)</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Fisika Dasar </h4>
+                            <span class="course-credits">4 SKS</span>
+                        </div>
+                        <p class="course-description">Mekanika partikel,statika,fluida dasar pengantar.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Kimia Dasar</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Stoikiometri,kesetimbangan kimia, asam-basa,termokimia dasar.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Gambar Teknik & Pengantar CAD</h4>
+                            <span class="course-credits">2 SKS</span>
+                        </div>
+                        <p class="course-description">Membaca gambar teknik, pengantar penggunaan CAD untuk sketsa alat proses.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Pengantar Teknik Kimia</h4>
+                            <span class="course-credits">2 SKS</span>
+                        </div>
+                        <p class="course-description">Gambaran proses industri,aliran bahan & energi,tugas proyek kecil</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="semester-content" id="semester-2">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Matematika Teknik II</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Persamaan diferensial biasa (ODE), transformasi Laplace,Fourier,motode numerik sederhana.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Fisika Dasar II (Termodinamika Pengantar)</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">konsep energi, kerja, hukum termodinamika pengantar.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Kimia Organik Dasar</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Struktur molekul organik,reaktivitas, kelompok fungsi penting.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Kinematika & Mekanika Fluida</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Aliran fluida, persamaan kontinuitas, Bernoulli, Viskositas.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Praktikum Kimia & Fisika</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Eksperimen Laboratorium dasar, teknik pengukuran, keselamatan laboratorium.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Komunikasi Teknik</h4>
+                            <span class="course-credits">2 SKS</span>
+                        </div>
+                        <p class="course-description">Menulis laporan teknis, presentasi.</p>
+                    </div>
+                </div>
+            </div>
+
+             <div class="semester-content" id="semester-3">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Termodinamika Teknik I</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Sifat termodinamika Zat murni, siklus termodinamika dasar.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Trasfer Panas I</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Konduksi,Konveksi, radiasi pengantar dan aplikasi desain panas sederhana.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Kinetika & Rekayasa Reaksi Kimia</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Laju Rekasi, Mekanisme, Desain dasar reaktor (batch,CSTR,PFR)</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Material Teknik</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Sifat material(Logam,polimer,keramik) dan pengaruh pada proses.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Statistika & Probabilitas untuk Teknik</h4>
+                            <span class="course-credits">2 SKS</span>
+                        </div>
+                        <p class="course-description">Analisis data, uji hipotesis, kontrol kualitas dasar.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Lab Trasfer Panas & Reaski</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Eksperimen transfer panas dan reaksi kimia skala laboratorium.</p>
+                  </div>
+                </div>
+            </div>
+
+            <div class="semester-content" id="semester-4">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Transfer Massa & Operasi Unit I</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Difusi, perpindahan massa, operasi unit pengeringan, absorpsi, distilasi dasar.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Instrimentasi & Kontrol Pengantar</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">sensor, atuator loop dasar(PID), pengantar SCADA.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Perancangan Proses I</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Aliran proses, PH-plot sederhana, diagaram alir proses (PFD).</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Keselamatan & Analisis Risiko Industri</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Manajemen K3,hazard identification, HAZOP pengantar.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Praktikum Operasi Unit</h4>
+                            <span class="course-credits">2 SKS</span>
+                        </div>
+                        <p class="course-description">Eksperimen distilasi, penukar panas, operasi kolom.</p>
+                    </div> 
+                </div>
+            </div>
+
+            <div class="semester-content" id="semester-5">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Perancangan Reaktor & Katalis</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Desain lanjutan reaktor, aspek katalis dan pemilihan reaktor industri.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Transfer Massa & Operasi Unit II</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Desain kolom, tray, packing, analisis performa.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Sistem Kontrol & Otomasi Proses</h4>
+                            <span class="course-credits">2 SKS</span>
+                        </div>
+                        <p class="course-description">Kontrol multivariabel, PLC dasar, simulasi kontrol.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Teknologi Proses Industri (Kimia/Food/Pharma)</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Proses industri spesifik pabrik kimia, unit operasi.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Manajemen Produksi & Rantai Pasok</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Perancangan produksi, pengendalian stok, lean manufacturing.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Praktikum Pilot Plant I</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Kerja di pilot-plant operasi skala kecil distilasi/rekasi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="semester-content" id="semester-6">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Perancangan Proses II</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Pemodelan proses, simulasi (Aspen HYSYS/Plus atau alternatif).optimasi.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Lingkungan & Pengelolahan Limbah Industri</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Pengelohan limbah cair, udara, residu padat, peranturan lingkungan.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Teknik & Pengendalian Mutu (QA/QC)</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Metode sampling, standar mutu, ISO terkait.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Magang Industri</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Pengalaman kerja di industri</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Proyek Desain Antar Disiplin (Mini Tugas Besar)</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Tim Desain pabrik skala kecil.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="semester-content" id="semester-7">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Proyek Desain Final I ( Sistem & Ekonomi)</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Mulai tugas akhir perancangan pabrik, mass & energy balance lengkap.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Manajemen Keselamatan Proses Lanjutan</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Analisis kejadian, mitigasi, keselamatan proses lanjutan</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Teknologi Khusus (pilihan)</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">mis. Teknologi Polimer, Teknologi Farmasi, Bioproses, Teknologi Minyak & Gas.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Etika Profesi & Hukum Industri</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Aspek Legal dan Etika Praktik Teknik.</p>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Pilihan & Mata Kuliah Interdisipliner</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">enterpreneurship, patent, bisnis teknologi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="semester-content" id="semester-8">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h4 class="course-title">Proyek Desain Final II</h4>
+                            <span class="course-credits">3 SKS</span>
+                        </div>
+                        <p class="course-description">Penyelesaian, dokumentasi dan presentasi tugas akhir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities Section -->
+        <section class="facilities-section" id="facilities">
+            <h3 class="section-title">Fasilitas Unggulan</h3>
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h4 class="facility-title">Laboratorium Reaksi & Katalis</h4>
+                    <p class="facility-description">Reaktor batch, CSTR kecil, peralatan analisis (GCHPLC dasar)</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h4 class="facility-title">Lab Transfer Panas & Panas & Massa</h4>
+                    <p class="facility-description">Penukar panas sehll-and-tube skala laboratorium.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4 class="facility-title">Pilot Plant Skala Mini</h4>
+                    <p class="facility-description">Unit distilasi, reaksi skala pilot,evaporator dan sistem kontrol PLC untuk Latihan Operasional.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h4 class="facility-title">Laboratorium Analitik</h4>
+                    <p class="facility-description">GC(Gas Chromatography), HPLC (High Performance Liquid Chromatography), MS (Mass Spectrometry)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Prospects -->
+        <section class="career-section" id="career">
+            <h3 class="section-title">Prospek Karir</h3>
+            <p style="text-align: center; color: var(--secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+                Lulusan Teknik Kimia UBP memiliki prospek karir yang sangat luas di berbagai sektor industri dengan tingkat penyerapan kerja mencapai 98%.
+            </p>
+            <div class="career-grid">
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4 class="career-title">Operator Proses</h4>
+                    <p class="career-salary">Rp 3,5-6 Juta/Bulan</p>
+                </div>
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="career-title">PRocess Engineer</h4>
+                    <p class="career-salary">Rp 6-15 Juta/Bulan</p>
+                </div>
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4 class="career-title">Quality Assurance</h4>
+                    <p class="career-salary">Rp 5-12 Juta/Bulan</p>
+                </div>
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h4 class="career-title">R & D Engineer</h4>
+                    <p class="career-salary">Rp 7-18 Juta/Bulan</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Siap Menjadi Ahli Teknologi Masa Depan?</h2>
+            <p>Bergabunglah dengan Program Studi Teknik Informatika Universitas Indraprasta PGRI dan raih karir gemilang di industri teknologi yang terus berkembang pesat.</p>
+            <div class="cta-buttons" id="btnDaftar">
+                <a href="UBP.html" class="primary-cta">Kembali Ke Beranda</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Universitas Bojong Prime</h3>
+                <p style="color: #ffffff; line-height: 1.6; margin-bottom: 1rem;">
+                    Membangun generasi unggul melalui pendidikan berkualitas dan inovasi berkelanjutan.
+                </p>
+                <div class="social-links">
+                    <a href="https://facebook.com/Unindra">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com/unindraofficial">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://youtube.com/@OfficialUNINDRA">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://linkedin.com/Universitas Indraprasta PGRI (UNINDRA)">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Program Studi</h3>
+                <ul class="footer-links">
+                    <li><a href="detail-teknik-informatika.html">Teknik Informatika</a></li>
+                    <li><a href="#">Sistem Informasi</a></li>
+                    <li><a href="#">Teknik Informatika</a></li>
+                    <li><a href="#">Manajemen</a></li>
+                    <li><a href="#">Akun</a></li>
+                    <li><a href="#">Teknik Kimia</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kontak</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--accent);"></i>Jl. Raya Pendidikan No. 123, Jakarta</li>
+                    <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--accent);"></i>(021) 1234-5678</li>
+                    <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--accent);"></i>info@UBP.ac.id</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Universitas Bojong Prime. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality for semesters
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons and content
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.semester-content').forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const semester = this.getAttribute('data-semester');
+                document.getElementById(`semester-${semester}`).classList.add('active');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>

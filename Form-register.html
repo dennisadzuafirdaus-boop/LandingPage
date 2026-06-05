@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendaftaran - Universita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;        
+            --primary-dark: #1e3a8a;   
+            --secondary: #3b82f6;      
+            --accent: #60a5fa;         
+            --light: #f1f5f9;         
+            --gray: #64748b;           
+            --success: #22c55e;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            color: var(--secondary);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .registration-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            animation: zommedIn 1s ease;
+        }
+
+        @keyframes zommedIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .info-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .info-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .benefits {
+            list-style: none;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .benefits li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .benefits i {
+            background: rgba(255, 255, 255, 0.2);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .form-section {
+            padding: 3rem 2.5rem;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .form-header p {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .required {
+            color: var(--primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .registration-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-header h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .form-control {
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, var(--success), #219653);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .success-message i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-message h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-container">
+        <div class="info-section">
+            <h2>Universitas Indraprasta PGRI</h2>
+            <p>Bergabunglah dengan komunitas akademik terkemuka di Indonesia dan raih masa depan gemilang bersama kami!</p>
+            <ul class="benefits">
+                <li>
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Kurikulum berbasis industri</span>
+                </li>
+                <li>
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Dosen profesional berpengalaman</span>
+                </li>
+                <li>
+                    <i class="fas fa-laptop-code"></i>
+                    <span>Fasilitas laboratorium modern</span>
+                </li>
+                <li>
+                    <i class="fas fa-briefcase"></i>
+                    <span>98% lulusan terserap kerja</span>
+                </li>
+                <li>
+                    <i class="fas fa-globe"></i>
+                    <span>Kerjasama internasional</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="form-section">
+            <div class="form-header">
+                <h2>Form Pendaftaran</h2>
+                <p>Lengkapi data diri Anda untuk mendaftar</p>
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Nama Lengkap <span class="required">*</span></label>
+                        <input type="text" id="fullName" class="form-control" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" id="email" class="form-control" placeholder="Masukkan email aktif" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon <span class="required">*</span></label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Contoh: 081234567890" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="program">Program Studi <span class="required">*</span></label>
+                        <select id="program" class="form-control" required>
+                            <option value="">Pilih Program Studi</option>
+                            <option value="teknik-informatika">Teknik Informatika</option>
+                            <option value="sistem-informasi">Sistem Informasi</option>
+                            <option value="manajemen">Manajemen</option>
+                            <option value="akuntansi">Akuntansi</option>
+                            <option value="teknik-kimia">Teknik Kimia</option>
+                            <option value="pendidikan-bahasa">Pendidikan Bahasa Inggris</option>
+                            <option value="psikologi">Psikologi</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Alamat Lengkap <span class="required">*</span></label>
+                    <textarea id="address" class="form-control" rows="3" placeholder="Masukkan alamat lengkap" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="birthDate">Tanggal Lahir <span class="required">*</span></label>
+                        <input type="date" id="birthDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="education">Pendidikan Terakhir <span class="required">*</span></label>
+                        <select id="education" class="form-control" required>
+                            <option value="">Pilih Pendidikan Terakhir</option>
+                            <option value="sma">SMA/SMK/MA</option>
+                            <option value="d3">Diploma 3 (D3)</option>
+                            <option value="s1">Sarjana (S1)</option>
+                            <option value="s2">Magister (S2)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    </a><i class="fas fa-paper-plane"></i> Daftar Sekarang
+                    </a>
+                </button>
+            </form>
+            
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <h3>Pendaftaran Berhasil!</h3>
+                <p>Terima kasih telah mendaftar di Universitas Indraprasta PGRI. Tim kami akan segera menghubungi Anda.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Validasi sederhana
+        const requiredFields = ['fullName', 'email', 'phone', 'program', 'address', 'birthDate', 'education'];
+        let isValid = true;
+        
+        requiredFields.forEach(field => {
+            const element = document.getElementById(field);
+            if (!element.value.trim()) {
+                isValid = false;
+                element.style.borderColor = '#e74c3c';
+                setTimeout(() => {
+                    element.style.borderColor = '#e2e8f0';
+                }, 3000);
+            }
+        });
+        
+        if (isValid) {
+            // Tampilkan pesan sukses
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Reset form
+            this.reset();
+            
+            // Scroll ke pesan sukses
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+            
+            // Setelah 3 detik, arahkan ke halaman Unindra.html
+            setTimeout(() => {
+                window.location.href = "Unindra.html";
+            }, 3000);
+            
+        } else {
+            alert('Mohon lengkapi semua field yang wajib diisi!');
+        }
+    });
+
+    // Validasi email real-time
+    document.getElementById('email').addEventListener('blur', function() {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (this.value && !emailRegex.test(this.value)) {
+            this.style.borderColor = '#e74c3c';
+            this.placeholder = 'Format email tidak valid';
+            setTimeout(() => {
+                this.style.borderColor = '#e2e8f0';
+                this.placeholder = 'Masukkan email aktif';
+            }, 3000);
+        }
+    });
+
+    // Validasi nomor telepon
+    document.getElementById('phone').addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+</script>
+</body>
+</html>

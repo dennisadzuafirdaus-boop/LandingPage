@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universitas Bojong Prime</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css  ">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<link href='https://cdn.boxicons.com/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+:root {
+  --primary: #1e40af;        
+  --primary-dark: #1e3a8a;   
+  --secondary: #3b82f6;      
+  --accent: #60a5fa;         
+  --light: #f1f5f9;         
+  --gray: #64748b;           
+  --success: #22c55e;        
+}
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            color: var(--secondary);
+            overflow-x: hidden;
+        }
+
+         /*
+        .Logo-icon {
+            width: 40px; ;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+            */
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+/* ===== Navbar Utama ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ===== Tombol Menu (Kiri) ===== */
+.menu-btn {
+  order: 1; /* pastikan tetap di kiri */
+  justify-content: space-between;
+  background: none;
+  color: black;
+  font-size: 26px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  transition: 0.3s;
+}
+
+.menu-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: translateX(3px);
+}
+
+/* ===== Menu Navigasi (Tengah) ===== */
+.nav-links {
+  order: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  flex: 1; /* biar ngisi ruang tengah */
+  margin: 0 auto; /* bantu center */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--secondary);
+  font-weight: 500;
+  font-size: 1rem;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ===== Tombol CTA (Kanan) ===== */
+.cta-button {
+  order: 3; /* pastikan di kanan */
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px #1e40af;
+}
+
+.cta-button:hover {
+  background: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px #1e40af;
+  border: 2px solid var(--primary);
+  color: #1e3a8a;
+}
+
+/* ===== Responsif (Menu muncul di mobile) ===== */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* sembunyikan menu saat mobile */
+  }
+  .menu-btn {
+    display: block;
+  }
+}
+
+
+
+/* ===== Tombol CTA ===== 
+.cta-button {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px #1e40af;
+}
+
+.cta-button:hover {
+    background: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px #1e40af;
+    border: 2px solid var(--primary);
+    color: #1e3a8a;
+}
+    */
+
+
+        /* Sidebar dasar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -240px;
+  width: 230px;
+  height: 100%;
+  background: var(--primary-dark);
+  color: white;
+  padding: 25px 15px;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.3);
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+/* Saat aktif (terbuka) */
+.sidebar.active {
+  left: 0;
+}
+
+/* ===== Tombol Menu (Mobile) ===== 
+.menu-btn {
+  position: absolute; /* sejajar dengan isi navbar, bukan fixed 
+  right: 5%; /* sejajar dengan padding kanan navbar 
+  top: 50%; /* posisikan di tengah vertikal 
+  transform: translateY(-50%); /* agar benar-benar di tengah 
+  background: none;
+  color: black;
+  font-size: 26px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  z-index: 1100;
+  transition: 0.3s;
+}
+
+.menu-btn:hover {
+  color: black;
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-50%) translateX(5px);
+}
+    */
+/* Daftar menu */
+.sidebar ul {
+  padding: 0;
+  margin-top: 50px;
+}
+.sidebar li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  list-style: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: 0.3s;
+}
+.sidebar li:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(5px);
+}
+.sidebar i {
+  font-size: 20px;
+}
+.sidebar a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  flex: 1;
+}
+
+/* Overlay belakang */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 900;
+}
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+  }
+  .sidebar a {
+    font-size: 14px;
+  }
+}
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.9)), url('  https://placehold.co/1920x1080/1e40af/ffffff?text=UBP') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .secondary-button {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .secondary-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #fff5f5, #fff8e1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .program-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 24px;
+        }
+
+        .program-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .program-description {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Events Section */
+        .events {
+            padding: 6rem 5%;
+            background: white;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .event-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .event-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-date {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .event-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .event-description {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(231, 76, 60, 0.03) 0%, transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(243, 156, 18, 0.03) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: perspective(1000px) rotateY(2deg);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.02);
+            box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.35);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .about-description {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .about-text p {
+        @media screen and (max-width: 600px) {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--secondary);
+            text-align: justify;
+        }
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--secondary);
+            text-align: justify;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(231, 76, 60, 0.2), transparent);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .mission-item, .vision-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .mission-item:hover, .vision-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .mission-item h4, .vision-item h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mission-item h4 i, .vision-item h4 i {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .mission-item p, .vision-item p {
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .stats-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-highlight {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #fff5f5, #fff8e1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-highlight:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, #ffebee, #fff3e0);
+        }
+
+        .stat-number-about {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label-about {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.971);
+            color: #ffffff;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .navbar {
+                padding: 1rem 5%;
+            }
+            
+            .about {
+                padding: 4rem 5%;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .about-content {
+                gap: 2rem;
+            }
+            
+            .mission-vision {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stat-number, .stat-number-about {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <!-- Logo 
+            <div class="logo">
+                <img src="gambar/Biru dan Putih Modern Minimalis Universitas Logo.png" class="Logo-icon" alt="not found">
+            </div>
+            -->
+                <!-- Tombol menu -->
+            <button class="menu-btn" onclick="toggleSidebar()">
+            <i class="bi bi-list"></i>
+            </button>
+            <div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#programs">Program Studi</a></li>
+                <li><a href="#events">Kegiatan</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            </div>
+            <button class="cta-button" id="btnDaftar">Daftar Sekarang</button>
+        </nav>
+    </header>
+
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <ul>
+    <li>
+      <i class="bi bi-house"></i>
+      <a href="#home">Home</a>
+    </li>
+    <li>
+      <i class="bi bi-journal-bookmark"></i>
+      <a href="#programs">Program Studi</a>
+    </li>
+    <li>
+      <i class="bi bi-calendar-event"></i>
+      <a href="#events">Kegiatan</a>
+    </li>
+    <li>
+      <i class="bi bi-info-circle"></i>
+      <a href="#about">Tentang</a>
+    </li>
+    <li>
+      <i class="bi bi-telephone"></i>
+      <a href="#contact">Kontak</a>
+    </li>
+  </ul>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Membangun Masa Depan Melalui Pendidikan Berkualitas</h1>
+            <p>Universitas Bojong Prime menawarkan program studi unggulan yang menggabungkan teori dan praktik untuk menciptakan lulusan yang siap bersaing di era digital.</p>
+            <div class="hero-buttons">
+                <button class="cta-button" onclick="scrollToSection('programs')">Jelajahi Program</button>
+                <button class="secondary-button" onclick="scrollToSection('contact')">Kunjungi Kampus</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number" id="students-count">0</div>
+                <div class="stat-label">Mahasiswa Aktif</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="programs-count">0</div>
+                <div class="stat-label">Program Studi</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="faculty-count">0</div>
+                <div class="stat-label">Dosen Profesional</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="alumni-count">0</div>
+                <div class="stat-label">Alumni Sukses</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programs">
+        <div class="section-header">
+            <h2 class="section-title">Program Studi Unggulan</h2>
+            <p class="section-subtitle">Pilih program studi yang sesuai dengan minat dan bakat Anda untuk membangun karir yang cemerlang.</p>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card animate-on-scroll">
+                <div class="program-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3 class="program-title">Teknik Informatika</h3>
+                <p class="program-description">Menguasai teknologi informasi terkini dengan kurikulum berbasis industri dan sertifikasi internasional.</p>
+                <button class="secondary-button" id="btnProgram1">Detail Program</button>
+            </div>
+            <div class="program-card animate-on-scroll">
+                <div class="program-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="program-title">Sistem Informasi</h3>
+                <p class="program-description">Mengembangkan keterampilan manajerial dan kewirausahaan untuk menjadi pemimpin bisnis masa depan.</p>
+                <button class="secondary-button" id="btnProgram2">Detail Program</button>
+            </div>
+            <div class="program-card animate-on-scroll">
+                <div class="program-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3 class="program-title">Teknik Kimia</h3>
+                <p class="program-description">Menggabungkan ilmu kimia dengan teknik untuk menciptakan solusi inovatif di berbagai industri.</p>
+                <button class="secondary-button" id="btnProgram3">Detail Program</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="section-header">
+            <h2 class="section-title">Kegiatan Kampus</h2>
+            <p class="section-subtitle">Ikuti berbagai kegiatan yang akan memperkaya pengalaman belajar dan membangun jaringan profesional Anda.</p>
+        </div>
+        <div class="events-grid">
+            <div class="event-card animate-on-scroll">
+                <div class="event-image">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="event-content">
+                    <h3 class="event-title">Akademik</h3>
+                    <p class="event-description">Kegiatan akademik merupakan wujud komitmen universitas dalam meningkatkan kualitas pendidikan dan pengembanganilmu pengetahuan. Melalui berbagai seminar,Workshop,Kuliah Umum, Pelatihan, dan Kompetisi ilmiah, mahasiswa didorong untuk berpikir kritis, kreatif, dan inovatif dalam menghadapi tantangan dunia akademik maupun industri.</p>
+                    <button class="secondary-button" id="btnAkademik">More Details</button>
+                </div>
+            </div>
+            <div class="event-card animate-on-scroll">
+                <div class="event-image">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="event-content">
+                    <h3 class="event-title">Non-Akademik/Kemahasiswaan</h3>
+                    <p class="event-description">Aktif Menyelenggarakan berbagai kegiatan kemahasiswaan yang bertujuan mengasah soft skill, kepemimpinan, dan kreativitas mahasiswa. kegiatan seperti PKKMB, Dies Natalis, Festival Kampus, Expo UKM, serta berbagai lomba antar fakultas menjadi wadah bagi mahasiswa untuk berinteraksi, berkolaborasi, dan menyalurkan bakat dibidang seni, olahraga, serta organisasi.</p>
+                    <button class="secondary-button" id="btnNA">More Details</button>
+                </div>
+            </div>
+            <div class="event-card animate-on-scroll">
+                <div class="event-image">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="event-content">
+                    <h3 class="event-title">Kegiatan Pengabdian & Sosial</h3>
+                    <p class="event-description">Sebagai bagian dari Perguruan tinggi, kegiatan pengabdian masyarakat menjadi bukti nyata kepedulian kampus terhadap lingkungan sosial. Melalui kegiatan seperti Bakti Sosial, Donor Darah, Kuliah Kerja Nyata (KKN), dan pelatihan masyarakat, mahasiswa dan dosen turut berperan aktif dalam memberikan kontribusi positif bagi masyarakat sekitar.</p>
+                    <button class="secondary-button" id="btnPs">More Details</button>
+                </div>
+            </div>
+            <div class="event-card animate-on-scroll">
+                <div class="event-image">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="event-content">
+                    <h3 class="event-title">Prestasi Kampus</h3>
+                    <p class="event-description">Universitas Bojong Prime punya prestasi loh banyak sekali yang di capai dan dapat penghargaan selama universitas ini mulai di bangun..</p>
+                    <button class="secondary-button" id="btnPrestasi">More Details</button>
+                </div>
+        </div>
+         <div class="event-card animate-on-scroll">
+                <div class="event-image">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="event-content">
+                    <h3 class="event-title">Karier & Alumni</h3>
+                    <p class="event-description">Mendukung kesiapan mahasiswa memasuki dunia kerja, Universitas secara rutin mengadakan job Fair, Career Day, dan Program Magang bekerja sama dengan berbagai perusahaan. Selain itu, Alumni seperti reuni dan sharing session menjadi ajang memperkuat hubungan antar lulusan serta berbagai pengalaman karier.</p>
+                    <button class="secondary-button" id="btnKarier">More Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header">
+            <h2 class="section-title">Tentang Kami</h2>
+            <p class="section-subtitle">Kami adalah universitas terkemuka di Indonesia yang memberikan pendidikan berkualitas dan inovasi berkelanjutan untuk menciptakan generasi pemimpin masa depan.</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text fade-in">
+                <p class="about-description">
+                    Berdiri sejak tahun 1964, <span class="highlight">Universitas Bojong Prime</span> telah menjadi salah satu institusi pendidikan tinggi terkemuka di Indonesia. Dengan komitmen kuat terhadap kualitas pendidikan, penelitian inovatif, dan pengabdian masyarakat, kami terus berkontribusi dalam mencetak lulusan yang unggul, berdaya saing global, dan memiliki integritas moral yang tinggi.
+                </p>
+                <p class="about-description">
+                    Terletak di jantung Ibukota Jakarta, kampus kami dilengkapi dengan fasilitas modern dan lingkungan akademik yang kondusif. Kami bangga memiliki dosen-dosen profesional yang tidak hanya ahli di bidangnya, tetapi juga berdedikasi tinggi dalam mentransfer ilmu pengetahuan kepada mahasiswa.
+                </p>
+                
+                <div class="mission-vision">
+                    <div class="mission-item fade-in">
+                        <h4><i class="fas fa-bullseye"></i> Misi Kami</h4>
+                        <p>Menyelenggarakan pendidikan tinggi yang berkualitas, melakukan penelitian yang inovatif, dan memberikan pengabdian kepada masyarakat berdasarkan nilai-nilai kejujuran, keadilan, dan tanggung jawab sosial.</p>
+                    </div>
+                    <div class="vision-item fade-in">
+                        <h4><i class="fas fa-eye"></i> Visi Kami</h4>
+                        <p>Menjadi universitas unggul di tingkat nasional dan internasional yang menghasilkan lulusan berkarakter, kompeten, dan berkontribusi positif bagi kemajuan bangsa dan peradaban.</p>
+                    </div>
+                </div>
+                
+                <div class="stats-highlights">
+                    <div class="stat-highlight fade-in">
+                        <div class="stat-number-about">60+</div>
+                        <div class="stat-label-about">Tahun Pengalaman</div>
+                    </div>
+                    <div class="stat-highlight fade-in">
+                        <div class="stat-number-about">25+</div>
+                        <div class="stat-label-about">Program Studi</div>
+                    </div>
+                    <div class="stat-highlight fade-in">
+                        <div class="stat-number-about">15K+</div>
+                        <div class="stat-label-about">Alumni Sukses</div>
+                    </div>
+                    <div class="stat-highlight fade-in">
+                        <div class="stat-number-about">98%</div>
+                        <div class="stat-label-about">Tingkat Kerja</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <section id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Universitas Bojong Prime</h3>
+                <p style="color: white; line-height: 1.6; margin-bottom: 1rem;">
+                    Membangun generasi unggul melalui pendidikan berkualitas dan inovasi berkelanjutan.
+                </p>
+                <div class="social-links">
+                    <a href="  https://facebook.com/Unindra   " target="_blank" class="social-icon facebook">
+                      <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com/unindraofficial  " target="_blank" class="social-icon instagram">
+                      <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://youtube.com/@OfficialUNINDRA  " target="_blank" class="social-icon youtube">
+                    <i class="fab fa-youtube"></i>                    
+                    </a>
+                    <a href="https://linkedin.com/Universitas   Indraprasta PGRi (Unindra)" target="_blank" class="social-icon linkedin">
+                        <i class="fab fa-linkedin"></i>
+                    </a>*
+                </div>  
+            </div>
+            <div class="footer-column">
+                <h3>Program Studi</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Teknik Informatika</a></li>
+                    <li><a href="#">Sistem Informasi</a></li>
+                    <li><a href="#">Manajemen</a></li>
+                    <li><a href="#">Akuntansi</a></li>
+                    <li><a href="#">Teknik Kimia</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kontak</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--accent);"></i>Jl. Raya Bojong Gede No. 123, Jakarta</li>
+                    <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--accent);"></i>(021) 1234-5678</li>
+                    <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--accent);"></i>info@UBP.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Universitas Bojong Prime. All Rights Reserved.
+        </div>
+    </section>
+    </footer>
+      <script>
+
+        document.getElementById('btnDaftar').addEventListener('click', function() {
+  // Arahkan ke halaman Form Register.html
+  window.location.href = 'Form-register.html';
+});
+
+
+        document.getElementById('btnProgram1').addEventListener('click', function() {
+  // Arahkan ke halaman Teknik Informatika.html
+  window.location.href = 'Teknik-Informatika.html';
+});
+
+document.getElementById('btnProgram2').addEventListener('click', function() {
+  // Arahkan ke halaman Sistem Informasi.html
+  window.location.href = 'Sistem-informasi.html';
+});
+
+document.getElementById('btnProgram3').addEventListener('click', function() {
+  // Arahkan ke halaman Teknik Kimia.html
+  window.location.href = 'Teknik-Kimia.html';
+});
+ 
+ document.getElementById('btnAkademik').addEventListener('click', function() {
+  // Arahkan ke halaman akademik.html
+  window.location.href = 'Akademic.html';
+});
+
+document.getElementById('btnNA').addEventListener('click', function() {
+  // Arahkan ke halaman Non-akademik.html
+  window.location.href = 'Non-Akademik.html';
+});
+
+document.getElementById('btnPs').addEventListener('click', function() {
+  // Arahkan ke halaman Pengabdian-sosial.html
+  window.location.href = 'Pengabdian-Sosial.html';
+});
+
+document.getElementById('btnPrestasi').addEventListener('click', function() {
+  // Arahkan ke halaman Prestasi.html
+    window.location.href = 'Prestasi-kampus.html';
+});
+
+document.getElementById('btnKarier').addEventListener('click', function() {
+  // Arahkan ke halaman Karier.html
+    window.location.href = 'Karir-mahasiswa.html';
+});
+
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 100) {
+            header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+            header.style.background = 'rgba(255, 255, 255, 0.98)';
+        } else {
+            header.style.boxShadow = 'none';
+            header.style.background = 'rgba(255, 255, 255, 0.95)';
+        }
+    });
+
+    // Animasi muncul saat scroll (fade-in)
+    const animateOnScroll = document.querySelectorAll('.animate-on-scroll, .fade-in');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.2 });
+
+    animateOnScroll.forEach(element => observer.observe(element));
+
+    // Statistik angka animasi (Count Up)
+    function animateCountUp(elementId, target) {
+        const element = document.getElementById(elementId);
+        let current = 0;
+        const increment = Math.ceil(target / 100);
+        const interval = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(interval);
+            }
+            element.textContent = current.toLocaleString('id-ID');
+        }, 30);
+    }
+
+    function scrollToSection(sectionId) {
+  const section = document.getElementById(sectionId);
+  if (section) {
+    section.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    console.error(`Section dengan id "${sectionId}" tidak ditemukan.`);
+  }
+}
+
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar.style.width === "250px") {
+    sidebar.style.width = "0";
+  } else {
+    sidebar.style.width = "250px";
+  }
+}
+
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("overlay");
+  sidebar.classList.toggle("active");
+  overlay.classList.toggle("active");
+}
+
+
+
+    window.addEventListener('load', () => {
+        animateCountUp('students-count', 12000);
+        animateCountUp('programs-count', 25);
+        animateCountUp('faculty-count', 200);
+        animateCountUp('alumni-count', 15000);
+    });
+</script>
+</body>
+</html>
